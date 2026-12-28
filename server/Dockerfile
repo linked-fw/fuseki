@@ -11,7 +11,7 @@ COPY templates ./templates
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
 
 # A multi-arch index digest (linux/amd64, linux/arm64).
-FROM secoresearch/fuseki:6.2.0@sha256:74833bbf3967f41f5f98ddd6b861abf1a426705056da3bbdb516b8a703342aa9
+FROM secoresearch/fuseki:6.4.0@sha256:7bc1b2a10e2e4dd3c32519964dc514b8e3f0b98840c7e38d3891abaaab7c696e
 USER root
 COPY --from=build /src/target/linked-fuseki-module.jar /javalibs/linked-fuseki-module.jar
 COPY templates/config-tdb2 /fuseki-base/templates/config-tdb2
