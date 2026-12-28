@@ -24,7 +24,7 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Existence is read from the GitHub Packages API, not the registry: GHCR answers "denied"
       # for a package that does not exist yet as well as for an auth failure. 404 means the
       # package does not exist (first publish); any other failure stops the job, because tags
